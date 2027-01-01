@@ -1,0 +1,4 @@
+import {Navigate,Outlet} from 'react-router-dom'
+import {useAuth} from '../contexts/AuthContext'
+import type {AppRole} from '../types/database'
+export function ProtectedRoute({roles}:{roles:AppRole[]}){const {user,profile,loading}=useAuth();if(loading)return <div className="screen-loader"><span className="spinner"/>Checking secure session…</div>;if(!user)return <Navigate to="/" replace/>;if(!profile)return <main className="center-page"><section className="notice-card"><h2>Profile not available</h2><p>Your account is authenticated, but no authorised AProxy profile was found. Contact the department administrator.</p></section></main>;if(!roles.includes(profile.role))return <Navigate to={profile.role==='faculty'||profile.role==='admin'?'/faculty':'/student'} replace/>;return <Outlet/>}
