@@ -2,19 +2,39 @@
 
 **Smart Attendance. Complete Transparency.**
 
-AProxy is a role-separated attendance management application for the Pharmacology Department. The project is being developed in staged, deployable modules. See [PROJECT_HANDOVER.md](PROJECT_HANDOVER.md) for current status and continuation instructions.
+AProxy is a role-separated attendance management application for the Pharmacology Department of a medical college.
 
-## Current milestone
+## Current status
 
-Stage 1 foundation: React + TypeScript + Vite, Supabase Auth integration, role-aware routing, welcome screen, separate student/faculty sign-in entry points, theme preferences, and initial database security policies.
+Stage 1 foundation is committed: React + TypeScript + Vite, Supabase Auth, separate student/faculty access routes, database-backed role verification, protected route groups, theme selection and initial RLS migration.
 
-> No demo credentials or fake attendance records are included. Faculty access requires a provisioned faculty profile in Supabase.
+The student and faculty workspace panels are currently clearly labelled placeholders. Attendance marking, database roster management, attendance calculations and reports are not yet implemented.
 
-## Quick start
+## Stack
+
+- React 19, TypeScript, Vite
+- Supabase Auth + PostgreSQL + RLS
+- React Router, Framer Motion, Lucide React
+- Responsive CSS design system
+
+## Setup
 
 1. Install Node.js 20+.
-2. Copy `.env.example` to `.env.local` and fill in your Supabase project URL and anon/publishable key.
-3. Run `npm install`.
-4. Run `npm run dev`.
+2. Create a Supabase project.
+3. Copy .env.example to .env.local.
+4. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY from Supabase Project Settings → API.
+5. Run supabase/migrations/202701010001_initial_identity_and_rls.sql in the Supabase SQL Editor.
+6. Enable email/password under Supabase Authentication → Providers.
+7. Run npm install and then npm run dev.
 
-See [README.md](README.md) as the project evolves and the setup guide below for Supabase configuration.
+For a production build, run npm run typecheck and npm run build.
+
+## Security
+
+The frontend uses only the anon/publishable key. Never expose the service-role key. New Auth users are assigned the student role by a database trigger; faculty access requires trusted administrator provisioning. RLS policies protect profile reads and no client profile-write policy is granted.
+
+## Deployment
+
+Deploy to Vercel or Netlify as a Vite app. Set the two VITE environment variables in the host project settings. Configure SPA fallback so routes resolve to index.html.
+
+See PROJECT_HANDOVER.md for architecture, setup details, current limitations and the continuation plan.
