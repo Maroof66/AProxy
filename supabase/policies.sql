@@ -1,0 +1,2 @@
+-- Stage 1 RLS policies are defined in the initial identity migration.
+-- Later migrations add narrowly scoped policies for subjects, assignments and attendance.
