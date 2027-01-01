@@ -1,0 +1,3 @@
+export type AppRole = 'student' | 'faculty' | 'admin'
+export interface Profile { id:string; full_name:string; email:string; role:AppRole; roll_number:number|null; batch_id:string|null; created_at:string }
+export interface Database { public:{ Tables:{ profiles:{ Row:Profile; Insert:Partial<Profile>&Pick<Profile,'id'|'full_name'|'email'>; Update:Partial<Omit<Profile,'id'|'role'>>; Relationships:[] } }; Views:Record<string,never>; Functions:Record<string,never>; Enums:Record<string,never>; CompositeTypes:Record<string,never> } }
