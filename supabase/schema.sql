@@ -1,0 +1,3 @@
+-- Apply the versioned migration file from the Supabase SQL Editor:
+-- migrations/202701010001_initial_identity_and_rls.sql
+-- This file is an index for the current schema; migrations are the source of truth.
