@@ -1,0 +1,5 @@
+import {createContext,useContext,useEffect,useMemo,useState,type ReactNode} from 'react'
+type Theme='light'|'dark'|'system'
+const ThemeContext=createContext<{theme:Theme;setTheme:(theme:Theme)=>void}|null>(null)
+export function ThemeProvider({children}:{children:ReactNode}){const [theme,setTheme]=useState<Theme>(()=>(localStorage.getItem('aproxy-theme') as Theme)||'system');useEffect(()=>{localStorage.setItem('aproxy-theme',theme);const dark=theme==='dark'||(theme==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light'},[theme]);const value=useMemo(()=>({theme,setTheme}),[theme]);return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>}
+export function useTheme(){const value=useContext(ThemeContext);if(!value)throw new Error('useTheme must be used inside ThemeProvider');return value}
